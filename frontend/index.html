@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biometric Attendance System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+    
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a10 10 0 0 0-10 10v2a10 10 0 0 0 10 10 10 10 0 0 0 10-10v-2a10 10 0 0 0-10-10z"></path>
+                    <path d="M12 2a10 10 0 0 0-10 10v2M12 2a10 10 0 0 1 10 10v2"></path>
+                    <path d="M12 6a6 6 0 0 0-6 6v2a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-2a6 6 0 0 0-6-6z"></path>
+                    <path d="M12 10a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2z"></path>
+                </svg>
+                <h1>Biometric Monitor</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse"></span>
+                <span>Live Monitoring</span>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card glass-panel">
+                <h3>Total Scans Today</h3>
+                <div class="stat-value" id="stat-total">0</div>
+            </div>
+            <div class="stat-card glass-panel">
+                <h3>Granted Scans</h3>
+                <div class="stat-value text-success" id="stat-granted">0</div>
+            </div>
+            <div class="stat-card glass-panel">
+                <h3>Denied Scans</h3>
+                <div class="stat-value text-danger" id="stat-denied">0</div>
+            </div>
+        </section>
+
+        <section class="latest-event glass-panel glow">
+            <h2>Latest Event</h2>
+            <div class="event-details" id="latest-event-details">
+                Waiting for fingerprint scan...
+            </div>
+        </section>
+
+        <section class="data-section glass-panel">
+            <div class="table-header">
+                <h2>Recent Attendance Logs</h2>
+                <button class="refresh-btn" id="manual-refresh">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Full Name</th>
+                            <th>Finger ID</th>
+                            <th>Device</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-tdata">
+                        <!-- Data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Setup instructions modal (hidden by default) -->
+    <div id="setup-modal" class="modal glass-panel" style="display:none;">
+        <h2>System Setup</h2>
+        <p>Could not connect to the backend API.</p>
+        <p>1. Make sure Python is running: <code>python app.py</code></p>
+        <p>2. Configure the API URL below (e.g. <code>http://localhost:5000</code> or <code>http://192.168.1.X:5000</code>)</p>
+        <input type="text" id="api-url-input" value="http://localhost:5000">
+        <button id="save-url-btn">Save & Retry</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
